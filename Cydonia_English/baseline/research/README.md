@@ -1,0 +1,2 @@
+# Historical processing scripts
+These are preserved verbatim as archival evidence, including original Spanish labels. They are not new English interfaces. Run against the original products and derivatives described in SOURCE_MANIFEST.md and FEAT-001/002, using Python, NumPy, Pillow, Matplotlib and GDAL where the historical scripts require it. The v2 direct extraction script is the GDAL-independent path. The original packages remain available separately. Future changes and outputs must use English.

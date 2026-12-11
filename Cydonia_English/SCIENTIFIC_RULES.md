@@ -1,0 +1,12 @@
+# Scientific invariants
+- Use public original instrument products; preserve IDs, URLs, checksums, native resolution, coordinate system, vertical datum, nodata and processing level.
+- No generative imagery, face reconstruction, invented elevation, or undisclosed smoothing.
+- Separate native data, registered derivatives, visual display transformations, experimental conditions and physical models.
+- Display offsets, opacity and palettes never alter elevation arrays or measured geometry.
+- Photographs are orthorectified imagery or explicitly labeled unregistered images, not independently measured elevation.
+- Geographic registration must account for Mars reference ellipsoid, latitude convention, longitude direction, projection and datum. Do not assume HRSC sphere-relative heights equal HiRISE areoid-referenced heights.
+- No quantitative difference until reference compatibility and registration error are documented.
+- Solar scientific mode uses dated ephemerides and declared observer; arbitrary manual angles are explicitly experimental.
+- Shadow algorithm, ray spacing, tolerance, outside coverage, atmospheric omissions and resampling must be disclosed.
+- Include controls and unfavorable illumination conditions; no selection based on facial appearance. No conclusion of artificial origin from resemblance alone.
+- Preserve a baseline replay of the exact previously generated v3 dataset and results.

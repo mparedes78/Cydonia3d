@@ -1,0 +1,3 @@
+# Solar explorer — English baseline
+Open visor_solar.html directly in Edge or Chrome with WebGL 2. No internet connection is needed. Select Simulate one sol to replay the dated ephemeris, Pause to stop, or move the UTC slider. Manual experimental mode enables arbitrary solar angles. See FEAT-003 for mathematical assumptions and limitations.
+To reproduce the HTML: install NumPy with python -m pip install numpy, then run python build_solar.py. The included terrain_2m.npy is the historical unmodified crop. The original Horizons response and request are included. This release changes language only; it is not an independently validated physical simulation.

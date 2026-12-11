@@ -1,0 +1,12 @@
+# FEAT-001 — Instrument imagery, measured terrain and interactive explorer
+Status: implemented retrospectively; some validation remains open.
+## Objective
+Examine Cydonia without introducing synthetic features or conflating image brightness with elevation.
+## Requirements and implementation
+- R1: Preserve the original Mars Odyssey THEMIS V54642014 EQR browse image. Crop Pillow coordinates (330,205,865,480), yielding 535 × 275 pixels. Compare original, 1% autocontrast, unsharp (radius 2, gain 1.8), high pass (radius 8, gain 2.5, offset 85), local contrast (radius 12, gain 3, offset 110), and edge detection. Clip to 8-bit. The separately enlarged high-pass image does not add measured detail.
+- R2: Load Mars Express HRSC H3253_0000_DT4, 50 m nominal spacing; extract (900,3230,140,180) in pixel coordinates and a smaller 80 × 80 view. Render six experimental hillshades at 0/60/120/180/240/300° azimuth and 25° elevation. These are local slope illumination, not cast-shadow calculations.
+- R3: Load HiRISE DTEED_080970_2210_080535_2210_A01, float32, 2.0034660371419 m grid; crop (650,1250,1450,1500). Use matched orthophoto crop (649,1249,1450,1500) for comparison only. One-pixel alignment is the historical correction; rigorous registration remains FEAT-005.
+- R4: Render an elevation palette from blue through green, yellow, pink/red and white, with a scale legend and optional slope shading. Experimental illumination 300° azimuth / 25° elevation is not an observation reconstruction. The static 3D figure uses approximately 10 m mesh spacing.
+- R5: Provide a standalone WebGL 2 terrain explorer with orbit, flight, nominal 2/4/8 m mesh options, manual sun controls, altitude colors and PNG export. No synthetic geometry, no generative imagery or photo-derived elevation. v1 had no terrain cast shadows.
+## Acceptance / evidence
+Historical outputs: Comparacion_Cydonia.png, Cydonia_filtrada.png, Cydonia_3D.png, Cydonia_iluminaciones.png, Cydonia_HiRISE_comparacion.png, Cydonia_HiRISE_3D.png, Cydonia_HiRISE_altimetria.png and Cydonia_Explorer.zip. Browse saturation at value 255 is approximately 4.01% of the crop, so clipped detail cannot be recovered by filtering. HiRISE crop contains 2,175,000 valid values; range 379.8046875 m. A resemblance is an observation, not evidence of construction or concealment. Source and vertical accuracy metadata must be checked before quantitative cross-source comparison.
