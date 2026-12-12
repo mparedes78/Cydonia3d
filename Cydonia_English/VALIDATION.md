@@ -20,3 +20,6 @@ Passed: exact embedded terrain and ephemeris parity, shader equivalence apart fr
 
 ## FEAT-005
 Passed native sample and photo grid checks, projection round trip, HiRISE baseline parity and JS syntax. No independent landmark accuracy or browser GPU validation performed. FEAT-004 and its daylight startup were accepted by the owner.
+
+## FEAT-006
+Source parity, analytic numerical reference fixtures and JavaScript syntax passed. Browser GPU execution is not verified; no claim of measured GPU numerical accuracy or actual terrain ray-step convergence. Reference fixtures span 8/4/2/50 m steps for a broad ridge and flat terrain.

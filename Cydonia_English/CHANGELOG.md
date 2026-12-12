@@ -15,3 +15,11 @@
 - Native HRSC mesh, registered HiRISE orthophoto, product metadata and reproducible registration recipe.
 - Independent height baselines; no datum conversion or difference measurement.
 - Preserved original layer explorer and daylight startup.
+
+## Roadmap expansion — FEAT-011 through FEAT-019
+- Added research specifications for illumination, new regions, controls, additional data, stereo reconstruction, meshes, feature tracing and multi-resolution validation. Documentation only; no simulator changes.
+
+## FEAT-006 — Scientific Rendering Modes
+- Per-layer scientific rendering modes, fixed relative elevation palette, slope, Laplacian and contours.
+- Source-specific approximate cast shadows, configurable HiRISE ray steps, export settings.
+- Original source data and ephemerides unchanged; reference numerical tests passed; GPU acceptance pending.
