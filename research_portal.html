@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Cydonia Explorer | Research Portal</title>
+<style>
+:root{color-scheme:dark;--bg:#101314;--panel:#191e20;--line:#30383a;--text:#f0f1ee;--muted:#b5bdbc;--accent:#e8a87b;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #f2b58d;outline-offset:4px}header{border-bottom:1px solid var(--line);background:#151a1b}nav,.wrap{width:min(1320px,calc(100% - 64px));margin:auto}nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:12px 0}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:16px;font-weight:700}.brand-mark{width:28px;height:28px;border:1px solid #e8a87b;border-radius:50%;background:radial-gradient(circle at 38% 35%,#e8a87b,#a65335 53%,#422e28 75%)}.nav-links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--text)}
+.hero{padding:64px 0 36px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr minmax(240px,340px);gap:48px;align-items:center}.eyebrow{font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-size:12px;margin:0 0 10px}h1{font-size:clamp(38px,5vw,64px);line-height:1.08;letter-spacing:-.045em;margin:0 0 18px}.hero p:not(.eyebrow){max-width:750px;color:var(--muted);margin:0 0 20px;font-size:18px}.hero .primary{display:inline-flex;background:var(--accent);color:#1c1714;border-radius:7px;padding:10px 16px;font-weight:700;text-decoration:none}.method{border-left:2px solid #bc805a;padding:8px 0 8px 20px}.method strong{display:block;font-size:16px;margin-bottom:5px}.method span{color:var(--muted);font-size:14px}.section{padding:38px 0 16px;scroll-margin-top:20px}.section-head{margin-bottom:20px}.section-head h2{margin:0;font-size:26px;letter-spacing:-.025em}.section-head p{color:var(--muted);margin:4px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}.tool{min-width:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.preview{position:relative;aspect-ratio:16/10;background:#101415;overflow:hidden;border-bottom:1px solid var(--line);display:grid;place-items:center}.preview img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}.preview-fallback{text-align:center;color:var(--muted);display:grid;gap:10px;justify-items:center;padding:12px}.preview-fallback span{font-weight:600;color:#dde1de}.preview-fallback small{font-size:12px}.preview-btn{background:#262e30;color:var(--text);border:1px solid #475250;border-radius:6px;padding:7px 12px;cursor:pointer}.copy{display:flex;align-items:flex-start;flex-direction:column;flex:1;padding:21px}.copy h3{margin:0 0 8px;font-size:21px;line-height:1.3;letter-spacing:-.025em}.copy p{color:var(--muted);font-size:14px;margin:0 0 12px}.copy .status{color:var(--accent);font-size:12px;font-weight:650;margin-bottom:6px}.copy ul{margin:0 0 20px;padding-left:18px;font-size:13px;color:#d5dcda}.copy li{margin:3px 0}.open{margin-top:auto;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;border:1px solid #805b45;padding:8px 12px;border-radius:7px;display:flex;gap:12px}.open:hover{background:#31251f}.file{font-size:11px;overflow-wrap:anywhere;margin-top:10px;color:#9ba6a4}footer{margin-top:42px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}footer p{max-width:900px}.dialog{width:min(1280px,96vw);max-width:none;border:1px solid #586260;border-radius:12px;background:#151a1b;color:var(--text);padding:0}.dialog::backdrop{background:#050708d9}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}.dialog-head h2{font-size:18px;margin:0}.dialog button{background:transparent;color:var(--text);border:1px solid #66706e;border-radius:5px;padding:4px 13px;cursor:pointer}.dialog-body{height:min(76vh,800px);width:100%;background:#101415;display:grid;place-items:center}.dialog-body iframe{width:100%;height:100%;border:0}.dialog-body img{width:100%;height:100%;object-fit:contain}.dialog p{margin:8px 18px 14px;color:var(--muted);font-size:12px}[hidden]{display:none!important}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr;gap:12px}.method{max-width:650px}}@media(max-width:640px){nav,.wrap{width:calc(100% - 32px)}.nav-links{gap:14px;font-size:12px}.hero{padding-top:38px}.grid{grid-template-columns:1fr}.copy{padding:18px}.hero p:not(.eyebrow){font-size:16px}}
+</style></head><body>
+<header><nav aria-label="Page navigation"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Cydonia Explorer</a><div class="nav-links"><a href="#research-tools">Research tools</a><a href="#observation-tools">Observation tools</a><a href="#earlier-viewers">Earlier viewers</a></div></nav></header>
+<main id="top" class="wrap"><div class="hero"><div><p class="eyebrow">Planetary Research Platform</p><h1>Explore. Measure.<br>Investigate.</h1><p>Access the Cydonia research workbench, terrain analysis, observation replay and the earlier 3D viewers in one place.</p><a class="primary" href="visor_research.html">Open research workbench</a></div><aside class="method"><strong>Evidence before conclusions</strong><span>Measured planetary observations, explicit simulation settings and reproducible analysis. Appearance alone is not evidence of artificial origin.</span></aside></div>
+<section class="section" id="research-tools"><div class="section-head"><h2>Research tools</h2><p>Measurement, comparative analysis and reproducible experiments.</p></div><div class="grid"><article class="tool">
+ <div class="preview" data-view="visor_research.html">
+  <img src="assets/research-portal/visor_research.png" alt="Research workbench — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Research workbench">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Research workbench</h3><p>Record and reproduce a Cydonia experiment using the historical lighting and morphology tools in one workspace.</p><ul><li>Terrain profiles and morphology measurements</li><li>Experiment JSON and scientific OBJ exports</li><li>Historical lighting, layers and 3D navigation</li></ul>
+ <a class="open" href="visor_research.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_research.html</span>
+ </div></article><article class="tool">
+ <div class="preview" data-view="visor_illumination.html">
+  <img src="assets/research-portal/visor_illumination.png" alt="Solar illumination analysis — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Solar illumination analysis">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Solar illumination analysis</h3><p>Study how the appearance of terrain changes across a controlled solar interval.</p><ul><li>Solar sweep and illumination gallery</li><li>Azimuth/elevation, simulated sol and historical lighting</li><li>CSV/JSON analysis exports; gallery uses direct illumination</li></ul>
+ <a class="open" href="visor_illumination.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_illumination.html</span>
+ </div></article><article class="tool">
+ <div class="preview" data-view="visor_terrain_analysis.html">
+  <img src="assets/research-portal/visor_terrain_analysis.png" alt="Terrain morphology analysis — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Terrain morphology analysis">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Terrain morphology analysis</h3><p>Compute descriptive terrain metrics from measured elevation samples for a selected region.</p><ul><li>Slope, elevation Laplacian and local relief</li><li>Prominence/depression and axis symmetry</li><li>Metric maps, JSON and PNG export</li></ul>
+ <a class="open" href="visor_terrain_analysis.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_terrain_analysis.html</span>
+ </div></article><article class="tool">
+ <div class="preview" data-view="visor_comparison.html">
+  <img src="assets/research-portal/visor_comparison.png" alt="Comparative control analysis — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Comparative control analysis">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><p class="status">Development prototype · FEAT-014-A</p><h3>Comparative control analysis</h3><p>Compare a candidate and a reference with common-grid descriptive metrics.</p><ul><li>Common cell size and analysis window</li><li>Synchronized direct illumination and symmetry settings</li><li>Hypothesis notes and JSON/CSV/PNG export</li></ul>
+ <a class="open" href="visor_comparison.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_comparison.html</span>
+ </div></article><article class="tool">
+ <div class="preview" data-view="visor_regions.html">
+  <img src="assets/research-portal/visor_regions.png" alt="Multi-region exploration — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Multi-region exploration">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Multi-region exploration</h3><p>Navigate the available measured terrain regions and inspect their provenance.</p><ul><li>Region selection and manifest loading</li><li>Shaded elevation, wireframe and grayscale</li><li>Native sample stride and JSON/PNG export</li></ul>
+ <a class="open" href="visor_regions.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_regions.html</span>
+ </div></article><article class="tool">
+ <div class="preview" data-view="visor_morphology.html">
+  <img src="assets/research-portal/visor_morphology.png" alt="Morphology workbench — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Morphology workbench">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Morphology workbench</h3><p>Inspect a Cydonia elevation map and measure terrain cross-sections.</p><ul><li>East–west and north–south profiles</li><li>Interactive map and morphology measurements</li><li>Profile CSV and measurement JSON</li></ul>
+ <a class="open" href="visor_morphology.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_morphology.html</span>
+ </div></article></div></section><section class="section" id="observation-tools"><div class="section-head"><h2>Observation tools</h2><p>Historical illumination and registered visualizations.</p></div><div class="grid"><article class="tool">
+ <div class="preview" data-view="visor_history.html">
+  <img src="assets/research-portal/visor_history.png" alt="Historical observation replay — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Historical observation replay">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Historical observation replay</h3><p>Revisit documented observation geometry and experiment with lighting conditions.</p><ul><li>Match published illumination</li><li>Approximate historical Martian day playback</li><li>Terrain shadow controls, contours and layers</li></ul>
+ <a class="open" href="visor_history.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_history.html</span>
+ </div></article><article class="tool">
+ <div class="preview" data-view="visor_science.html">
+  <img src="assets/research-portal/visor_science.png" alt="Scientific rendering — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Scientific rendering">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Scientific rendering</h3><p>Inspect the Cydonia terrain with scientific visualization controls.</p><ul><li>Contour intervals and terrain shadow sampling</li><li>Layer comparison and native mesh spacing</li><li>Solar geometry and PNG export</li></ul>
+ <a class="open" href="visor_science.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_science.html</span>
+ </div></article><article class="tool">
+ <div class="preview" data-view="visor_registered.html">
+  <img src="assets/research-portal/visor_registered.png" alt="Registered layer viewer — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Registered layer viewer">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Registered layer viewer</h3><p>Explore registered terrain and imagery layers with solar controls.</p><ul><li>Registered layer comparison</li><li>Exploded view and adjustable separation</li><li>Simulated Martian day, 3D navigation and PNG export</li></ul>
+ <a class="open" href="visor_registered.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_registered.html</span>
+ </div></article></div></section><section class="section" id="earlier-viewers"><div class="section-head"><h2>Earlier viewers</h2><p>Preserved milestones for reference and exploratory use.</p></div><div class="grid"><article class="tool">
+ <div class="preview" data-view="visor_layers.html">
+  <img src="assets/research-portal/visor_layers.png" alt="Layer comparison — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Layer comparison">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Layer comparison</h3><p>Explore the relationship between terrain and imagery layers in 3D.</p><ul><li>Layer visibility and exploded view</li><li>Mesh resolution and manual solar controls</li><li>Sol playback and image export</li></ul>
+ <a class="open" href="visor_layers.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_layers.html</span>
+ </div></article><article class="tool">
+ <div class="preview" data-view="visor_solar.html">
+  <img src="assets/research-portal/visor_solar.png" alt="Solar terrain explorer — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Solar terrain explorer">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Solar terrain explorer</h3><p>Explore the original Cydonia terrain with interactive lighting and a simulated sol.</p><ul><li>Solar azimuth and elevation</li><li>Simulated Martian day and terrain shadows</li><li>Elevation/grayscale rendering and flight navigation</li></ul>
+ <a class="open" href="visor_solar.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor_solar.html</span>
+ </div></article><article class="tool">
+ <div class="preview" data-view="visor.html">
+  <img src="assets/research-portal/visor.png" alt="Original 3D explorer — interface screenshot" loading="lazy" hidden>
+  <div class="preview-fallback"><span>Interface preview</span><button type="button" class="preview-btn" aria-label="Preview Original 3D explorer">Show live preview</button><small>Screenshot not available until local capture.</small></div>
+ </div>
+ <div class="copy"><h3>Original 3D explorer</h3><p>Explore the initial terrain viewer and examine the Face on Mars from different viewpoints.</p><ul><li>Elevation or grayscale mode</li><li>Manual solar direction and mesh resolution</li><li>Flight mode and PNG capture</li></ul>
+ <a class="open" href="visor.html">Open viewer <span aria-hidden="true">↗</span></a><span class="file">visor.html</span>
+ </div></article></div></section>
+<footer><p>Development navigation preview. These tools are at different stages of verification; presence here does not imply scientific acceptance. Simulation, visualizations and descriptive metrics must be interpreted with their source metadata and limitations.</p><p>Interface screenshots are generated from the actual installed viewers. Earlier viewers may retain their original language.</p></footer></main>
+<dialog class="dialog" id="previewDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle">Interface preview</h2><button type="button" id="closePreview">Close</button></div><div class="dialog-body" id="dialogBody"></div><p id="dialogNote"></p></dialog>
+<script>
+const dialog=document.getElementById('previewDialog'),body=document.getElementById('dialogBody'),title=document.getElementById('dialogTitle'),note=document.getElementById('dialogNote');
+function showPreview(el,photo){const name=el.closest('article').querySelector('h3').textContent;title.textContent=name;body.replaceChildren();let child;if(photo){child=new Image();child.src=photo.src;child.alt=photo.alt;note.textContent='Captured interface from local viewer.';}else{child=document.createElement('iframe');child.src=el.dataset.view;child.title=name;note.textContent='Live local viewer. Close this preview to unload it, or open the full viewer from its card.';}body.append(child);dialog.showModal();}
+for(const el of document.querySelectorAll('.preview')){const img=el.querySelector('img'),fallback=el.querySelector('.preview-fallback');function loaded(){img.hidden=false;fallback.hidden=true;}function failed(){img.hidden=true;fallback.hidden=false;}img.addEventListener('load',loaded);img.addEventListener('error',failed);if(img.complete&&img.naturalWidth)loaded();img.tabIndex=0;img.addEventListener('click',()=>showPreview(el,img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPreview(el,img);}});el.querySelector('button').addEventListener('click',()=>showPreview(el,null));}
+document.getElementById('closePreview').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>body.replaceChildren());
+</script></body></html>
