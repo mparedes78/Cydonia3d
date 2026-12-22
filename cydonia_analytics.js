@@ -8,7 +8,7 @@
   if (!allowed || window.__cydoniaAnalytics059) return;
   window.__cydoniaAnalytics059 = true;
   const key = "cydonia.analytics.consent.v1";
-  const id = "GTM-WX8BDGCM";
+  const id = "GTM-NLMN7FKW";
   let loaded = false;
   function read() { try { return localStorage.getItem(key); } catch (_) { return null; } }
   function write(value) { try { localStorage.setItem(key, value); } catch (_) {} }
