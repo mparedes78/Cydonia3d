@@ -1,4 +1,4 @@
-/* FEAT-059: opt-in analytics for the public Cydonia Explorer deployment. */
+/* FEAT-059: early GTM bootstrap; analytics event requires opt-in. */
 (function () {
   "use strict";
   const allowed = location.protocol === "https:" &&
@@ -10,6 +10,7 @@
   const key = "cydonia.analytics.consent.v1";
   const id = "GTM-NLMN7FKW";
   let loaded = false;
+  let analyticsEnabled = false;
   function read() { try { return localStorage.getItem(key); } catch (_) { return null; } }
   function write(value) { try { localStorage.setItem(key, value); } catch (_) {} }
   function load() {
@@ -18,7 +19,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     window.gtag = window.gtag || gtag;
-    gtag("consent", "default", {analytics_storage:"granted", ad_storage:"denied",
+    gtag("consent", "default", {analytics_storage:"denied", ad_storage:"denied",
       ad_user_data:"denied", ad_personalization:"denied"});
     gtag("js", new Date());
     window.dataLayer.push({"gtm.start": Date.now(), event:"gtm.js"});
@@ -27,6 +28,17 @@
     script.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
     document.head.appendChild(script);
   }
+  function enableAnalytics() {
+    if (analyticsEnabled) return;
+    analyticsEnabled = true;
+    window.gtag("consent", "update", {analytics_storage:"granted", ad_storage:"denied",
+      ad_user_data:"denied", ad_personalization:"denied"});
+    window.dataLayer.push({event:"cydonia_analytics_consent_granted"});
+  }
+  // Load the container on the public site with all consent denied.
+  // The GA4 tag MUST use the custom event above AND require analytics_storage.
+  load();
+  if (read() === "allow") enableAnalytics();
   function init() {
     const panel = document.createElement("section");
     panel.setAttribute("aria-label", "Analytics preferences");
@@ -44,18 +56,18 @@
     decline.textContent = "No thanks";
     settings.textContent = "Analytics preferences";
     function render(choice, show) {
-      note.textContent = show ? "Optional Google Analytics measures visits and viewer use. Research tools work without analytics." :
+      note.textContent = show ? "Google Tag Manager connects on page load. Optional Google Analytics measures visits after permission. Research tools work without analytics." :
         (choice === "allow" ? "Analytics allowed" : "Analytics disabled");
       accept.hidden = !show;
       decline.hidden = !show;
       settings.hidden = show;
     }
     accept.addEventListener("click", function () {
-      write("allow"); load(); render("allow", false);
+      write("allow"); enableAnalytics(); render("allow", false);
     });
     decline.addEventListener("click", function () {
       write("deny");
-      if (loaded) {
+      if (analyticsEnabled) {
         if (typeof window.gtag === "function") window.gtag("consent", "update", {
           analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"
         });
@@ -67,7 +79,6 @@
     document.body.insertBefore(panel, document.body.firstChild);
     const choice = read();
     render(choice, choice !== "allow" && choice !== "deny");
-    if (choice === "allow") load();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
   else init();
